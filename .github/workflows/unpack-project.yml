@@ -16,6 +16,7 @@ jobs:
 
       - name: Extract project ZIP
         run: |
+          set -e
           ZIP_FILE=$(find . -maxdepth 1 -type f -name '*.zip' -print -quit)
 
           if [ -z "$ZIP_FILE" ]; then
@@ -25,6 +26,8 @@ jobs:
 
           mkdir extracted
           unzip -o "$ZIP_FILE" -d extracted
+
+          # Copy the ZIP contents into the repository root.
           cp -a extracted/. .
           rm -rf extracted
           rm -f "$ZIP_FILE"
